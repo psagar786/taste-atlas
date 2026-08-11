@@ -6,6 +6,13 @@ import { TasteAtlasApp } from "@/components/taste-atlas-app";
 describe("Taste Atlas app", () => {
   beforeEach(() => window.localStorage.clear());
 
+  it("introduces the collect, preview, and apply workflow in the hero", async () => {
+    render(<TasteAtlasApp />);
+    expect(await screen.findByRole("region", { name: /How Taste Atlas works/i })).toHaveTextContent("Collect");
+    expect(screen.getByRole("region", { name: /How Taste Atlas works/i })).toHaveTextContent("Preview");
+    expect(screen.getByRole("region", { name: /How Taste Atlas works/i })).toHaveTextContent("Apply");
+  });
+
   it("selects an ingredient and opens an editable prompt", async () => {
     const user = userEvent.setup();
     render(<TasteAtlasApp />);

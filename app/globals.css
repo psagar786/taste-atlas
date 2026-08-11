@@ -58,14 +58,19 @@ button:focus-visible, a:focus-visible, input:focus-visible + .checkMark, textare
 .mobileHeader { display: none; }
 
 main { margin-left: var(--sidebar); min-width: 0; }
-.hero { min-height: 510px; display: grid; grid-template-columns: minmax(430px, .88fr) minmax(540px, 1.25fr); overflow: hidden; border-bottom: 1px solid var(--line); }
-.heroCopy { padding: 42px 44px 38px 78px; align-self: center; }
+.hero { min-height: 680px; display: grid; grid-template-columns: minmax(470px, .96fr) minmax(540px, 1.15fr); overflow: hidden; border-bottom: 1px solid var(--line); }
+.heroCopy { padding: 52px 44px 46px 78px; align-self: center; }
 .eyebrow { margin: 0 0 16px; color: var(--coral); font: 600 12px/1.2 "DM Sans Variable", sans-serif; letter-spacing: .17em; text-transform: uppercase; }
 .hero h1 { margin: 0; max-width: 620px; font-family: var(--atlas-display, "Bricolage Grotesque Variable", sans-serif); font-size: clamp(56px, 4.85vw, 76px); font-weight: 780; line-height: .88; letter-spacing: -.06em; }
 .hero h1 em { color: var(--coral); font-style: normal; }
-.heroCopy > p:not(.eyebrow) { max-width: 510px; margin: 22px 0 22px; color: var(--ink-soft); font-size: 16px; line-height: 1.55; }
-.heroArt { position: relative; min-height: 510px; margin: 0; background: var(--lavender); }
+.heroCopy > p:not(.eyebrow) { max-width: 510px; margin: 22px 0 20px; color: var(--ink-soft); font-size: 16px; line-height: 1.55; }
+.heroGuide { max-width: 530px; margin: 0 0 22px; padding: 13px 15px 14px; border: 1px solid var(--line); border-radius: 15px; background: color-mix(in srgb, var(--white) 86%, var(--lavender)); }
+.heroGuideHeading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }.heroGuideHeading span { color: var(--coral); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }.heroGuideHeading small { color: var(--ink-soft); font-size: 10px; }
+.heroGuide ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 0; padding: 0; list-style: none; }.heroGuide li { display: grid; grid-template-columns: 20px 1fr; gap: 7px; min-width: 0; }.heroGuide li > b { color: var(--coral); font-size: 10px; }.heroGuide li span { color: var(--ink-soft); font-size: 10px; line-height: 1.32; }.heroGuide li strong { display: block; color: var(--ink); font-size: 11px; }
+.heroActions { display: flex; align-items: center; gap: 17px; flex-wrap: wrap; }.heroTextLink { color: var(--ink); font-size: 13px; font-weight: 800; text-underline-offset: 4px; }
+.heroArt { position: relative; min-height: 680px; margin: 0; background: var(--lavender); }
 .heroArt img { object-fit: cover; }
+.heroArt figcaption { position: absolute; right: 24px; bottom: 22px; display: grid; gap: 3px; max-width: 190px; padding: 13px 15px; border: 1px solid rgba(255,255,255,.6); border-radius: 12px; background: rgba(47,11,47,.86); color: #fffaf3; backdrop-filter: blur(9px); transform: rotate(-2deg); }.heroArt figcaption span { color: #f3c2a8; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }.heroArt figcaption b { font-family: var(--atlas-display, "Bricolage Grotesque Variable"); font-size: 20px; line-height: .9; letter-spacing: -.05em; }
 .primaryButton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--atlas-control-height, 48px); padding: 0 22px; border: 0; border-radius: var(--atlas-radius, 9px); background: var(--coral); color: var(--on-coral); font-weight: 700; text-decoration: none; cursor: pointer; box-shadow: 0 4px 0 color-mix(in srgb, var(--coral-dark) 86%, black); transition: transform 150ms var(--atlas-ease, ease), box-shadow 150ms var(--atlas-ease, ease), background 150ms var(--atlas-ease, ease); }
 .primaryButton:hover { background: var(--coral-dark); transform: translateY(-2px); box-shadow: 0 6px 0 color-mix(in srgb, var(--coral-dark) 78%, black); }
 .primaryButton:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--coral-dark); }
@@ -213,7 +218,7 @@ footer a:last-child { color: var(--paper); font-weight: 700; }
 @media (max-width: 1180px) {
   .hero { grid-template-columns: 1fr; }
   .heroCopy { padding: 64px clamp(30px, 8vw, 90px); }
-  .heroArt { min-height: 520px; }
+  .heroArt { min-height: 480px; }
   .optionGrid { grid-template-columns: repeat(3, 1fr); }
   .companyGrid { grid-template-columns: repeat(3, 1fr); }
   .howStrip { grid-template-columns: repeat(3, 1fr); }
@@ -229,10 +234,16 @@ footer a:last-child { color: var(--paper); font-weight: 700; }
   .mobileHeader .brand { margin: 9px 0 0 10px; font-size: 25px; }
   main { margin-left: 0; }
   .hero { min-height: auto; }
-  .heroCopy { padding: 54px 24px 45px; }
+  .heroCopy { padding: 48px 24px 38px; }
   .hero h1 { font-size: clamp(52px, 15vw, 72px); }
   .heroCopy > p:not(.eyebrow) { font-size: 17px; }
-  .heroArt { min-height: 390px; }
+  .heroGuide { margin-bottom: 20px; padding: 14px; }
+  .heroGuideHeading { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .heroGuide ol { grid-template-columns: 1fr; gap: 11px; }
+  .heroGuide li { grid-template-columns: 25px 1fr; }.heroGuide li span { font-size: 12px; }.heroGuide li strong { display: inline; margin-right: 4px; font-size: 12px; }
+  .heroActions { align-items: stretch; flex-direction: column; gap: 13px; }.heroActions .primaryButton { width: 100%; }.heroTextLink { text-align: center; }
+  .heroArt { min-height: 360px; }
+  .heroArt figcaption { right: 16px; bottom: 16px; max-width: 170px; }.heroArt figcaption b { font-size: 18px; }
   .howStrip { grid-template-columns: 1fr; }
   .howStrip > div { min-height: 100px; border-left: 0; border-top: 1px solid var(--line); }
   .chapterNav { top: 68px; min-height: 52px; }

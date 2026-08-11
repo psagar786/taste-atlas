@@ -362,9 +362,17 @@ export function TasteAtlasApp() {
             <p className="eyebrow">A visual vocabulary for curious makers</p>
             <h1>Name the moves<br />you love.<br /><em>Use them</em><br />with confidence.</h1>
             <p>Turn visual instincts into a shared design language. Explore patterns, understand why they work, and shape a prompt that sounds like you.</p>
-            <a className="primaryButton heroButton" href="#styles">Start exploring the atlas <ArrowRight size={20} /></a>
+            <div className="heroGuide" role="region" aria-label="How Taste Atlas works">
+              <div className="heroGuideHeading"><span>How it works</span><small>Three moves, one clear direction</small></div>
+              <ol>
+                <li><b>01</b><span><strong>Collect</strong>Choose the patterns that feel right.</span></li>
+                <li><b>02</b><span><strong>Preview</strong>See your direction take shape live.</span></li>
+                <li><b>03</b><span><strong>Apply</strong>Try it on Atlas, then copy your brief.</span></li>
+              </ol>
+            </div>
+            <div className="heroActions"><a className="primaryButton heroButton" href="#styles">Build a direction <ArrowRight size={20} /></a><a className="heroTextLink" href="#how">See the full walkthrough</a></div>
           </div>
-          <figure className="heroArt"><Image priority src="/images/hero-collage.png" alt="Hands arranging plum, coral, and sage design swatches beside a ceramic sculpture and a hand-drawn layout study." fill sizes="(max-width: 900px) 100vw, 62vw" /></figure>
+          <figure className="heroArt"><Image priority src="/images/hero-collage.png" alt="Hands arranging plum, coral, and sage design swatches beside a ceramic sculpture and a hand-drawn layout study." fill sizes="(max-width: 900px) 100vw, 62vw" /><figcaption><span>Make a visual direction</span><b>then make it usable.</b></figcaption></figure>
         </section>
         <section className="howStrip" id="how">
           <p className="stripLabel">How it works</p>
