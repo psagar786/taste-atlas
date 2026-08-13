@@ -1,4 +1,5 @@
 export type ThemePreference = "light" | "dark";
+export type SelectionMode = "single-section" | "single-group" | "multiple" | "exclusive";
 
 export type PreviewVariant =
   | "layout"
@@ -28,6 +29,10 @@ export interface PreviewEffect {
   surface?: "paper" | "ink" | "tint" | "grid" | "soft";
   layout?: PreviewLayout;
   imagery?: PreviewImagery;
+  imageryAsset?: string;
+  graphicTreatment?: "none" | "cutout" | "annotation" | "diagram" | "halftone" | "soft-3d" | "full-bleed" | "line";
+  mood?: string;
+  motionScene?: "cards" | "underline" | "reveal" | "drift" | "shared" | "none";
   voice?: PreviewVoice;
   motion?: "quiet" | "spring" | "fade" | "instant" | "fluid" | "precise" | "none";
 }
@@ -42,6 +47,7 @@ export interface DesignOption {
   id: string;
   sectionId: string;
   group: string;
+  groupId: string;
   title: string;
   description: string;
   promptFragment: string;
@@ -55,7 +61,39 @@ export interface DesignSection {
   eyebrow: string;
   title: string;
   introduction: string;
-  optionGroups: Array<{ name: string; options: DesignOption[] }>;
+  beginnerStep?: "look" | "colors" | "type" | "layout" | "writing";
+  optionGroups: DesignOptionGroup[];
+}
+
+export interface DesignOptionGroup {
+  id: string;
+  name: string;
+  guidance: string;
+  selectionMode: SelectionMode;
+  options: DesignOption[];
+}
+
+export interface BriefContext {
+  product: string;
+  audience: string;
+  platform: string;
+  goal: string;
+  constraints: string;
+}
+
+export interface DesignBriefResult {
+  brief: string;
+  advancedPrompt: string;
+}
+
+export interface PreviewPanelState {
+  open: boolean;
+  minimized: boolean;
+  expanded: boolean;
+  dock: "left" | "right" | "free";
+  x: number;
+  y: number;
+  mobileSnap: "peek" | "half" | "full";
 }
 
 export interface CompanyThemePreview {
@@ -88,12 +126,17 @@ export interface Recipe {
 }
 
 export interface SelectionState {
-  version: 2;
+  version: 3;
   selectedIds: string[];
   appliedPreviewIds: string[];
   appliedCompanyThemeId: string | null;
   activeCompanyThemeId: string | null;
   editablePrompt: string;
+  editableBrief: string;
+  briefContext: BriefContext;
+  exploreAll: boolean;
+  walkthroughSeen: boolean;
+  previewPanel: PreviewPanelState;
   themePreference: ThemePreference;
 }
 

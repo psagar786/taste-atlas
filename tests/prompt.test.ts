@@ -6,8 +6,8 @@ import { defaultSelectionState, restoreSelectionState } from "@/lib/state";
 describe("prompt and theme behavior", () => {
   it("groups selected ingredients in deterministic section order", () => {
     const prompt = buildDesignPrompt(["voice-plain-direct", "styles-quiet-minimal", "color-cream-plum-coral"]);
-    expect(prompt.indexOf("Choose the energy")).toBeLessThan(prompt.indexOf("Pick a color"));
-    expect(prompt.indexOf("Pick a color")).toBeLessThan(prompt.indexOf("Write like"));
+    expect(prompt.advancedPrompt.indexOf("Choose the energy")).toBeLessThan(prompt.advancedPrompt.indexOf("Pick a color"));
+    expect(prompt.advancedPrompt.indexOf("Pick a color")).toBeLessThan(prompt.advancedPrompt.indexOf("Write like"));
   });
 
   it("applies a company theme while preserving unrelated picks", () => {
@@ -31,10 +31,10 @@ describe("prompt and theme behavior", () => {
     expect(resolved.activeOptionTitles).toEqual(["Cool neutral blue", "Warm coral", "Fashion didone"]);
   });
 
-  it("migrates valid v1 state and rejects malformed or obsolete values", () => {
+  it("restores valid V2 state and rejects malformed or obsolete values", () => {
     expect(restoreSelectionState("not-json")).toEqual(defaultSelectionState);
     expect(restoreSelectionState(JSON.stringify({ version: 0, selectedIds: [] }))).toEqual(defaultSelectionState);
-    const restored = restoreSelectionState(JSON.stringify({ version: 1, selectedIds: ["styles-paper-collage", "bad"], activeCompanyThemeId: "reddit", editablePrompt: "Custom", themePreference: "dark" }));
+    const restored = restoreSelectionState(JSON.stringify({ ...defaultSelectionState, version: 3, selectedIds: ["styles-paper-collage", "bad"], activeCompanyThemeId: "reddit", editablePrompt: "Custom", themePreference: "dark" }));
     expect(restored.selectedIds).toEqual(["styles-paper-collage"]);
     expect(restored.appliedPreviewIds).toEqual([]);
     expect(restored.activeCompanyThemeId).toBe("reddit");

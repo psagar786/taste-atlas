@@ -1,6 +1,8 @@
 # Taste Atlas
 
-Taste Atlas is an independent editorial design-vocabulary builder. It helps people turn visual instincts into a structured, editable AI design prompt through 170 selectable ingredients, recipes, and 10 unofficial Company DNA studies.
+Taste Atlas V2 is an independent, beginner-friendly DIY design builder created by Sagar Paperwala. It helps people turn visual instincts into a readable product brief through a five-step guided journey, a live interface preview, 170 optional design choices, Quick starts, and 10 unofficial Company DNA studies.
+
+V1 remains available at [taste-atlas-seven.vercel.app](https://taste-atlas-seven.vercel.app). V2 is developed separately on the `codex/v2` branch and is intended for the independent `taste-atlas-v2` Vercel project.
 
 ## Local development
 
@@ -24,24 +26,24 @@ npm run test:e2e
 - Company studies live in `data/company-themes.ts` and must reference valid catalog option IDs.
 - Complete starting recipes live in `data/recipes.ts`.
 - Product metadata and the optional creator credit live in `config/site.ts`.
-- Prompt behavior is implemented as pure utilities in `lib/prompt.ts`.
+- Group-aware selection rules live in `lib/selection.ts`.
+- Brief and advanced-prompt behavior lives in `lib/prompt.ts`.
+- The V2 browser state uses the isolated `taste-atlas:v2:state` storage key, so V1 state is untouched.
 
 Company names are used only as referential labels for independent educational studies. The project is not affiliated with or endorsed by those companies and includes no copied company logos or proprietary interface screenshots.
 
 ## Images
 
-The photographic collages under `public/images` were generated specifically for Taste Atlas. Next.js Image serves responsive AVIF/WebP variants where the browser supports them. Every meaningful image has descriptive alternative text.
+The source photographic collages under `public/images` were generated specifically for Taste Atlas. V2 adds 17 differentiated, purposefully cropped imagery studies under `public/images/imagery`. Next.js Image serves responsive AVIF/WebP variants where the browser supports them. Meaningful editorial images include descriptive alternative text; decorative option thumbnails use empty alt text.
 
-## Publishing later
+## Publishing V2
 
-GitHub and Vercel publishing are intentionally deferred. When ready:
+1. Keep V1 on `main`; do not merge V2 unless that is an intentional later decision.
+2. Push `codex/v2` to the existing public GitHub repository.
+3. Create a separate Vercel project named `taste-atlas-v2` from this branch or deploy it directly with the Vercel CLI.
+4. Keep the detected Next.js build settings. No environment variables or backend services are required.
+5. Verify the production URL, metadata, guided flow, live preview, persistence, and 390×844 layout.
 
-1. Create an empty GitHub repository.
-2. Add it as `origin`, commit this project, and push `main`.
-3. Import that repository in Vercel.
-4. Keep the detected Next.js build settings; no environment variables are required.
-5. Replace `siteConfig.url` with the production domain before the final deployment.
+## Credit
 
-## Credits
-
-Personal attribution is intentionally unset. Add `creator: { name, url? }` in `config/site.ts` when a public credit is wanted.
+Created by Sagar Paperwala. Company names are referential labels for independent educational studies and do not imply affiliation or endorsement.
